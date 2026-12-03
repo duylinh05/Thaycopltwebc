@@ -1,0 +1,67 @@
+name: btl_web_buiduylinh_k235480106041
+
+services:
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/html:/usr/share/nginx/html:ro
+    depends_on:
+      - nodered
+    networks:
+      - btl_net
+
+  nodered:
+    image: nodered/node-red:latest
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    networks:
+      - btl_net
+
+  mariadb:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=Linh@K235480106041
+      - MARIADB_DATABASE=btl_web
+      - MARIADB_USER=linh
+      - MARIADB_PASSWORD=Linh@2026
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      - ./mariadb/data:/var/lib/mysql
+    networks:
+      - btl_net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=mariadb
+      - PMA_PORT=3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - mariadb
+    networks:
+      - btl_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiMmRiMmIxNzg4Zjk5MmQyM2Q4MGI0NzU2NDJiNDA5NjciLCJ0IjoiYjVlMjFhYzAtZGUyNS00NWQ3LWE0NWEtZTgzYTFkYTZkZWE0IiwicyI6Ik1EaGhOV1V4TjJVdE56UTRZaTAwTmpJMkxUa3pOall0T1dJd05EYzNNREF4Wm1FNCJ9
+    depends_on:
+      - nginx
+    networks:
+      - btl_net
+
+networks:
+  btl_net:
+    driver: bridge

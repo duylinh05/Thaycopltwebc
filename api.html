@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập 2 - API Học bổng - Bùi Duy Linh - K235480106041</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #eef2f7; color: #333; padding: 24px; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .info {
+      background: #fff; padding: 20px 24px; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1); margin-bottom: 20px;
+    }
+    .info h1 { color: #1e3c72; font-size: 22px; margin-bottom: 10px; }
+    .info p { line-height: 1.8; }
+    .box {
+      background: #fff; padding: 20px 24px; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    }
+    .box h2 { font-size: 18px; color: #2a5298; margin-bottom: 14px; }
+    .form { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .form input { padding: 9px 12px; border: 1px solid #bbb; border-radius: 6px; width: 220px; }
+    .form button {
+      padding: 9px 18px; border: none; border-radius: 6px;
+      background: #2a5298; color: #fff; cursor: pointer;
+    }
+    .form button:hover { background: #1e3c72; }
+    #status { margin-bottom: 12px; font-weight: bold; }
+    .ok { color: #1a8a3b; }
+    .error { color: #c62828; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+    th { background: #2a5298; color: #fff; }
+    td.money { text-align: right; }
+    tr:nth-child(even) { background: #f6f8fb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="info">
+      <h1>BÀI TẬP LỚN - LẬP TRÌNH WEB</h1>
+      <p><b>Họ và tên:</b> Bùi Duy Linh</p>
+      <p><b>Mã sinh viên:</b> K235480106041</p>
+      <p><b>Lớp:</b> K59.KTP</p>
+      <p><b>Học phần:</b> Lập trình Web</p>
+      <p><b>Tên miền:</b> api.duylinhk59kmt.id.vn</p>
+    </div>
+
+    <div class="box">
+      <h2>Danh sách học bổng (dữ liệu từ API Node-RED)</h2>
+      <div class="form">
+        <input type="number" id="min" min="0" max="10" step="0.1" placeholder="Điểm tối thiểu (0 - 10)">
+        <button id="btnLoc">Lọc</button>
+        <button id="btnTatCa">Hiển thị tất cả</button>
+      </div>
+      <div id="status"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Họ và tên</th>
+            <th>Điểm</th>
+            <th>Xếp loại</th>
+            <th>Học bổng (VNĐ)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
